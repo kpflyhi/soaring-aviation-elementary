@@ -1,0 +1,57 @@
+.liveHead{border-top:4px solid #14608a}
+.liveRoles,.liveLayout{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.liveRoles select{display:block;width:100%;margin-top:4px}
+.liveHead textarea{min-height:50px;height:56px}
+.liveLayout{grid-template-columns:minmax(220px,30%) minmax(0,1fr);align-items:start}
+.liveLayout section{margin-top:0}
+.liveNav{position:sticky;top:10px;max-height:95vh;overflow:auto}
+.liveNav button{width:100%;margin-top:10px;text-align:left;overflow-wrap:anywhere}
+.liveNav small{margin-top:6px;font-size:11px;letter-spacing:.5px}
+.liveNav [aria-current]{background:#12395d;color:white;border-left:5px solid #ffca57}
+.liveNotes{background:white;border-top:4px solid #ffca57}
+.liveNotes textarea{min-height:175px}
+.liveNotes label select{vertical-align:middle}
+#liveSave{display:inline-block;padding:5px}
+@media(max-width:700px){.liveLayout,.liveRoles{display:block}.liveNav{position:static;max-height:none}.liveRoles label{display:flex;align-items:center;justify-content:space-between}.liveRoles select{width:65%}.liveNotes textarea{min-height:135px}}
+button.deleteMeeting{color:#a02825;border-color:#c9837b}
+button.deleteMeeting:hover,button.deleteMeeting:focus-visible,#confirmDelete{color:white;background:#a02825;border-color:#a02825}
+.agendaTools{display:grid;gap:6px;width:200px;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.agendaTools select{width:100%;font-size:14px;padding:7px 12px;color:#125881;border-color:#92b2ca}
+
+/* Match the left edge of Staff Dispatch entries. */
+body main :is(section,article,details),body dialog,body dialog article{
+ border-left:8px solid #123e69;border-radius:10px
+}
+body main :is(section.agendaEntry,section.liveNotes,details:not(.sendTeams)),body main .liveNav button:not(.gold):not([aria-current]){border-left:8px solid #aa710e}
+body main :is(.liveHead,.liveNotes){border-top:1px solid #bfcedc}
+body main :is(section.wrapEntry,details.sendTeams),body dialog article{border-left-color:#16593e}
+body main .liveNav button[aria-current]{border-left:8px solid #ffca57}
+body main .agendaEntry{background:#fffcf6}
+body main .sendTeams{background:#f2f8f5}
+body main .sendTeams summary{justify-content:space-between;padding:10px 14px;color:#16593e}
+.sendBody{padding:0 14px 16px;font-size:.94rem}
+.sendBody .destination{border-top:1px solid #cadbd4}
+.destination>label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.destination input[type=checkbox]{accent-color:#16593e}
+.destination select{display:block;width:100%;margin-top:5px}
+.sendBody textarea{min-height:75px}
+.sendBody button:disabled{opacity:.55;cursor:default}
+.forwardReceipt{font-weight:650;color:#16593e;overflow-wrap:anywhere}
+.forwardReceipt:empty{display:none}
+@media(max-width:650px){body main .sendBody{padding:0 9px 10px}.liveLayout>div{min-width:0}}
+.sourceLink{margin:12px 0}
+.sourceMeeting .sourceMatch{border-left:8px solid #aa710e;background:#fff9ed}
+.sourceMatch small{color:#865606;margin-bottom:6px}
+.sourceMeeting .wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+body main section.finished{padding:0;border-left-color:#aa710e;overflow:hidden}
+.recordRow,.recordTitle{display:flex;align-items:center;gap:19px}
+.recordRow{padding:19px;flex-wrap:wrap}
+.recordTitle{flex:1 1 280px;text-align:left;min-width:0;overflow-wrap:anywhere}
+.recordTitle,.expandRecord{background:transparent;border:0;padding:0}
+.recordTitle strong,.recordTitle .muted{display:block}
+.recordTitle strong{font-size:18px}
+.recordTitle .date{flex:none}
+.recordActions{margin-left:auto}
+.expandRecord{font-size:24px;width:40px;height:44px}
+.recordItem{margin:12px 0;padding-bottom:10px;border-bottom:1px solid #bfcedc;overflow-wrap:anywhere}
+@media(max-width:650px){.recordRow{padding:12px;gap:10px}.recordTitle{gap:8px}.recordActions{gap:5px;justify-content:end}.recordActions button{font-size:13px;padding:9px 6px}.recordActions .expandRecord{font-size:22px;width:30px;padding:0}}

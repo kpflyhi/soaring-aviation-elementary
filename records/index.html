@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soaring Aviation Student Portal</title>
+<meta name="description" content="Search and explore five years of simulated student records for Soaring Aviation Elementary School.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#directory"><span class="brand-mark" aria-hidden="true">SA</span><span>Soaring Aviation<small>Elementary School</small></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" id="nav-directory" href="#directory"><span aria-hidden="true">▤</span> Students</a>
+      <a class="nav-link" id="nav-card" href="#student-card"><span aria-hidden="true">▣</span> Student Card</a>
+      <a class="nav-link" id="nav-overview" href="#overview"><span aria-hidden="true">▥</span> School overview</a>
+      <a class="nav-link" href="../#dispatch/data"><span aria-hidden="true">▱</span> Data &amp; Student Information</a>
+    </nav>
+    <p class="simulation"><i></i> Fictional training school</p>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Student information system</span><span>EDA 633</span></header>
+    <main id="main" tabindex="-1">
+      <div id="status" role="status" class="status">Loading student records…</div>
+      <section id="directory" hidden aria-labelledby="directory-title">
+        <div class="heading"><div><h1 id="directory-title">Student directory</h1><p>Find students and review their enrollment and assessment histories.</p></div><label class="year">School year<select id="year"></select></label></div>
+        <div id="metrics" class="metrics" aria-label="Selected roster summary"></div>
+        <section class="panel" aria-labelledby="roster-title">
+          <div class="panel-top"><div><h2 id="roster-title">Roster</h2><p id="results" role="status" aria-live="polite"></p></div><button id="reset" type="button" class="quiet">Clear filters</button></div>
+          <form id="filters" class="filters" role="search" aria-label="Filter students">
+            <label class="search">Search students<input id="search" type="search" placeholder="Student name or ID" autocomplete="off"></label>
+            <label>Grade<select id="grade"></select></label>
+            <label>Race / ethnicity<select id="race"></select></label>
+            <label>Gender<select id="gender"></select></label>
+            <label>English learner status<select id="el"></select></label>
+            <label>Disability status<select id="disability"></select></label>
+            <label>Economic disadvantage<select id="economic"></select></label>
+            <label>Enrollment entry<select id="entry"></select></label>
+          </form>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Student</th><th scope="col">Grade</th><th scope="col">Race / ethnicity</th><th scope="col">Enrollment entry</th><th scope="col">Math DFS</th><th scope="col">ELA DFS</th></tr></thead><tbody id="roster"></tbody></table></div>
+          <div class="pager"><span id="page-summary"></span><div><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></div>
+        </section>
+      </section>
+      <section id="student-card" hidden aria-labelledby="student-card-title">
+        <div class="heading">
+          <div><h1 id="student-card-title">Student Card</h1><p>View one student’s current-year record at a time.</p></div>
+          <span class="record-year" id="card-year"></span>
+        </div>
+        <section class="panel card-finder" aria-label="Find a student">
+          <div class="panel-top"><h2>Find a student</h2><button type="button" id="card-reset" class="quiet">Clear filters</button></div>
+          <form class="filters" id="card-filters" role="search" aria-label="Filter student cards">
+            <label>Search students<input type="search" id="card-search" placeholder="Student name or ID" autocomplete="off"></label>
+            <label>Grade<select id="card-grade"></select></label>
+            <label>Race / ethnicity<select id="card-race"></select></label>
+            <label>Gender<select id="card-gender"></select></label>
+            <label>English learner status<select id="card-el"></select></label>
+            <label>Disability status<select id="card-disability"></select></label>
+            <label>Economic disadvantage<select id="card-economic"></select></label>
+            <label>Enrollment entry<select id="card-entry"></select></label>
+          </form>
+        </section>
+        <section class="panel single-record" aria-label="Current student record">
+          <div class="record-toolbar">
+            <button type="button" id="card-prev" aria-label="Previous student"><span aria-hidden="true">←</span> Previous</button>
+            <p id="card-position" role="status"></p>
+            <button type="button" id="card-next" aria-label="Next student">Next <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="card-record"></div>
+        </section>
+      </section>
+      <section id="overview" hidden aria-labelledby="overview-title">
+        <div class="heading"><div><h1 id="overview-title">School overview</h1><p>Spring enrollment and CAASPP-style results from 2022 through 2026.</p></div></div>
+        <section class="panel overview" aria-labelledby="trend-title"><div class="panel-top"><div><h2 id="trend-title">Five-year school history</h2><p>Assessment averages and percentages use students with a score in the subject.</p></div></div><div class="table-scroll"><table><thead><tr><th>School year</th><th>TK–8 enrollment</th><th>Transfers in</th><th>Transfers out before next spring</th><th>Paired scores</th><th>Math mean DFS</th><th>ELA mean DFS</th></tr></thead><tbody id="year-rows"></tbody></table></div>
+        <p class="note">Spring 2026 uses the existing fictional school snapshot. Earlier results and enrollment transitions are simulated. DFS means Distance from Standard. Zero meets the grade-level standard.</p></section>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="profile" aria-labelledby="profile-title"><div id="profile-content"></div><button id="close" class="close" type="button" aria-label="Close student record">×</button></dialog>
+</body>
+</html>
+
